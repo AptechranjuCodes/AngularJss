@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AngularJS Directives Example</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+   
+    <style>
+        .highlight { color: red; font-weight: bold; }
+        .blue-text { color: blue; }
+        .green-text { color: green; }
+    </style>
+</head>
+<body ng-controller="MainController">
+
+    <h2>AngularJS Directives Example</h2>
+
+    <!-- ng-show and ng-hide -->
+    <button ng-click="showMessage = !showMessage">Toggle Message</button>
+    <p ng-show="showMessage">This message is visible when showMessage is true.</p>
+    <p ng-hide="showMessage">This message is hidden when showMessage is true.</p>
+
+    <hr>
+
+    <!-- ng-class -->
+    <p ng-class="{'highlight': isHighlighted, 'blue-text': !isHighlighted}">This text changes color based on ng-class.</p>
+    <button ng-click="isHighlighted = !isHighlighted">Toggle Highlight</button>
+
+    <hr>
+
+    <!-- ng-repeat -->
+    <h3>List of Fruits (ng-repeat)</h3>
+    <ul>
+        <li ng-repeat="fruit in fruits">{{ fruit }}</li>
+    </ul>
+
+    <hr>
+
+    <!-- ng-if -->
+    <button ng-click="showIf = !showIf">Toggle ng-if Element</button>
+    <p ng-if="showIf">This paragraph is added/removed from DOM using ng-if.</p>
+
+    <hr>
+
+    <!-- ng-switch -->
+    <h3>Choose a Color:</h3>
+    <select ng-model="selectedColor">
+        <option value="red">Red</option>
+        <option value="blue">Blue</option>
+        <option value="green">Green</option>
+    </select>
+
+    <div ng-switch="selectedColor">
+        <p ng-switch-when="red" class="highlight">You selected Red!</p>
+        <p ng-switch-when="blue" class="blue-text">You selected Blue!</p>
+        <p ng-switch-when="green" class="green-text">You selected Green!</p>
+        <p ng-switch-default>Select a color to see the result.</p>
+    </div>
+
+    <hr>
+
+    <!-- ng-include -->
+    <h3>Included Content (ng-include)</h3>
+    <div ng-include="'name.html'"></div>
+
+    <hr>
+
+    <!-- ng-view (for routing) -->
+    <a href="first.html">Page 1</a> | 
+    <a href="name.html">Page 2</a>
+    <div ng-view></div>
+
+    <script>
+        var app = angular.module("myApp", ["ngRoute"]);
+
+        app.config(function($routeProvider) {
+            $routeProvider
+                .when("/page1", { templateUrl: "page1.html" })
+                .when("/page2", { templateUrl: "page2.html" })
+                .otherwise({ redirectTo: "/" });
+        });
+
+        app.controller("MainController", function($scope) {
+            $scope.showMessage = true;
+            $scope.isHighlighted = false;
+            $scope.fruits = ["Apple", "Banana", "Orange", "Mango"];
+            $scope.showIf = false;
+            $scope.selectedColor = "";
+        });
+    </script>
+
+</body>
+</html>

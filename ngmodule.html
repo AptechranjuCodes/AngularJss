@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS Event Examples</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        .box {
+            width: 200px;
+            height: 80px;
+            padding: 10px;
+            margin: 10px 0;
+            color: #000;
+            text-align: center;
+            border-radius: 5px;
+            border: 1px solid #777;
+        }
+    </style>
+</head>
+<body ng-controller="myCtrl">
+
+    <h1>AngularJS Event Directive Examples</h1>
+
+    <!-- ng-click -->
+    <h3>1. ng-click</h3>
+    <button ng-click="clickCount = clickCount + 1">Click Me</button>
+    <p>Clicked: {{clickCount}} times</p>
+    <hr>
+
+    <!-- ng-change -->
+    <h3>2. ng-change</h3>
+    <input type="text" ng-model="inputText" ng-change="updateText()" placeholder="Type something">
+    <p>{{changeMsg}}</p>
+    <hr>
+
+    <!-- ng-dblclick -->
+    <h3>3. ng-dblclick</h3>
+    <div class="box" style="background:#b3e5fc;" ng-dblclick="dblCount = dblCount + 1">
+        Double-click inside this box
+    </div>
+    <p>Double Clicked: {{dblCount}} times</p>
+    <hr>
+
+    <!-- ng-mouseleave -->
+    <h3>4. ng-mouseleave</h3>
+    <div class="box" style="background:#ffd180;" 
+         ng-mouseleave="leaveMsg='Mouse Left the Box!'">
+         Move mouse out of this area
+    </div>
+    <p>{{leaveMsg}}</p>
+    <hr>
+
+    <!-- ng-keydown -->
+    <h3>5. ng-keydown</h3>
+    <input ng-keydown="onKeyDown($event)" placeholder="Press any key (keydown)">
+    <p>{{keydownMsg}}</p>
+    <hr>
+
+    <!-- ng-mouseenter -->
+    <h3>6. ng-mouseenter</h3>
+    <div class="box" style="background:#c5e1a5;" 
+         ng-mouseenter="enterMsg='Mouse Entered the Box!'">
+         Hover inside this box
+    </div>
+    <p>{{enterMsg}}</p>
+    <hr>
+
+    <!-- ng-keypress -->
+    <h3>7. ng-keypress</h3>
+    <input ng-keypress="onKeyPress($event)" placeholder="Type here (keypress)">
+    <p>{{keypressMsg}}</p>
+    <hr>
+
+    <!-- ng-mousedown -->
+    <h3>8. ng-mousedown</h3>
+    <button ng-mousedown="mouseDownMsg='Mouse Button Pressed!'">Hold Mouse</button>
+    <p>{{mouseDownMsg}}</p>
+    <hr>
+
+    <script>
+        var app = angular.module("myApp", []);
+        app.controller("myCtrl", function($scope) {
+
+            // ng-click
+            $scope.clickCount = 0;
+
+            // ng-change
+            $scope.updateText = function() {
+                $scope.changeMsg = "You typed: " + $scope.inputText;
+            };
+
+            // ng-dblclick
+            $scope.dblCount = 0;
+
+            // ng-mouseleave
+            $scope.leaveMsg = "";
+
+            // ng-keydown
+            $scope.onKeyDown = function(event) {
+                $scope.keydownMsg = "Key Down: " + event.key;
+            };
+
+            // ng-mouseenter
+            $scope.enterMsg = "";
+
+            // ng-keypress
+            $scope.onKeyPress = function(event) {
+                $scope.keypressMsg = "Key Pressed: " + event.key;
+            };
+
+            // ng-mousedown
+            $scope.mouseDownMsg = "";
+        });
+    </script>
+
+</body>
+</html>

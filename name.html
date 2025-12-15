@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myapp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="myctrl">
+    <label>Enter name:</label>
+    <input type="text" name="name"  ng-model="name"><br>
+    <label>My name is:{{name}}</label>
+    <script>
+        var app=angular.module("myapp",[])
+        app.controller("myctrl",function($scope)
+    {
+        $scope.name="";
+    })
+    </script>
+</body>
+</html>
